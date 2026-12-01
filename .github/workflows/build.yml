@@ -1,0 +1,23 @@
+name: Build IconTint deb
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack
+        run: unzip -q IconTint*.zip
+      - name: Install tools
+        run: brew install ldid dpkg
+      - name: Build
+        run: |
+          cd IconTint-fix
+          sh scripts/build.sh public
+          mkdir -p ../out
+          cp packages/*.deb ../out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: icontint-deb
+          path: out/*.deb
